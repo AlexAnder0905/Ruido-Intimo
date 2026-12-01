@@ -212,7 +212,7 @@ body {{ font-family:var(--serif); color:var(--tinta); background:var(--crema); }
 .dialogo-dios {{ font-style:italic; color:var(--verde-texto); border-left:.9mm solid var(--verde); padding-left:5mm; margin-left:-6mm !important; }}
 .dialogo-dios strong {{ color:var(--tinta); font-style:normal; }}
 .dialogo-narra {{ font:600 9.5pt/1.4 var(--sans); color:var(--suave); }}
-.temas {{ list-style:none; display:flex; flex-wrap:wrap; gap:2.5mm; margin-top:9mm; padding-top:6mm; border-top:1px solid rgba(28,28,26,.14); }}
+.temas {{ list-style:none; display:flex; flex-wrap:wrap; gap:2.5mm; margin-top:5mm; padding-top:4mm; border-top:1px solid rgba(28,28,26,.14); }}
 .temas li {{ padding:1.8mm 4mm; border-radius:99px; background:#DCEFE4; color:var(--verde-texto); font:700 8pt/1.2 var(--sans); }}
 
 /* ---------- Concordancias ---------- */
@@ -271,8 +271,8 @@ body {{ font-family:var(--serif); color:var(--tinta); background:var(--crema); }
     <img class="logo" src="{base}/img/logo-blanco.png" alt="Ruido Íntimo">
     <div class="centro">
       <p class="eyebrow">Sigue caminando</p>
-      <h2>Cada miércoles,<br><em>un nuevo encuentro.</em></h2>
-      <p class="lead">Un devocional nuevo cada semana para bajar el ruido y acercarte a Dios. Compártelo con alguien que lo necesite y cuéntanos qué te habló.</p>
+      <h2>Martes, jueves y sábado,<br><em>un nuevo encuentro.</em></h2>
+      <p class="lead">Tres devocionales nuevos cada semana para bajar el ruido y acercarte a Dios. Compártelo con alguien que lo necesite y cuéntanos qué te habló.</p>
       <ul class="redes">{redes}</ul>
     </div>
     <div class="legal"><span>© 2026 Ruido Íntimo</span><span>Devocional N.º {num} · {html.escape(d['cita'])}</span></div>

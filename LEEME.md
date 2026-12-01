@@ -165,7 +165,7 @@ Copia un bloque `{ ... }` al inicio de la lista `DEVOCIONALES`:
 }
 ```
 
-- **Próximo devocional:** se calcula solo para el martes siguiente (`DIA_PUBLICACION = 2`).
+- **Próximo devocional:** se calcula solo para el siguiente día de publicación: martes, jueves o sábado (`DIAS_PUBLICACION = [2, 4, 6]` en `js/devocionales.js`).
   Si ya sabes el título o la cita, escríbelos en `PROXIMO`.
 - En `index.html`, la sección «Más escritos» tiene `data-actual="08"`: cámbialo por el número del devocional de esa página.
 

@@ -11,10 +11,11 @@
         (queda en /pdf; escribe su ruta en el campo pdf)
      2. Copia un bloque { ... } de DEVOCIONALES, pégalo ARRIBA
         de la lista y cambia sus datos.
-     El aviso «Próximamente» avanza solo al miércoles siguiente.
+     El aviso «Próximamente» avanza solo al siguiente día de publicación.
 
-   ► DÍA DE PUBLICACIÓN
-     Un devocional nuevo cada miércoles (DIA_PUBLICACION = 3).
+   ► DÍAS DE PUBLICACIÓN
+     Tres devocionales por semana: martes, jueves y sábado
+     (DIAS_PUBLICACION = [2, 4, 6]).
      Domingo 0 · lunes 1 · martes 2 · miércoles 3 · jueves 4 ·
      viernes 5 · sábado 6.
 
@@ -23,7 +24,7 @@
      en PROXIMO. Si los dejas vacíos, se muestra un texto general.
    ============================================================ */
 
-const DIA_PUBLICACION = 3;   // miércoles
+const DIAS_PUBLICACION = [2, 4, 6];   // martes, jueves y sábado
 
 const PROXIMO = {
   titulo: '',   // ej.: 'Raíces profundas'
@@ -36,6 +37,18 @@ const PROXIMO = {
 */
 const DEVOCIONALES = [
   {
+    numero: '12',
+    titulo: 'Primero la fe, después las obras',
+    cita: 'Santiago 2',
+    fecha: '2026-12-01',
+    resumen: 'Las obras no nos salvan, pero muestran en quién creemos y dónde está cimentada nuestra fe.',
+    temas: ['Fe', 'Obras'],
+    pdf: 'pdf/semana-12-primero-la-fe-despues-las-obras.pdf',
+    leer: 'index.html#devocional',
+    portada: 'img/portadas/semana-12.webp',
+    color: 'verde'
+  },
+  {
     numero: '11',
     titulo: '¿Anhelamos la prueba?',
     cita: 'Santiago 1',
@@ -43,7 +56,7 @@ const DEVOCIONALES = [
     resumen: 'La prueba tiene el potencial de fortalecer nuestra fe, producir perseverancia y llevarnos a la madurez espiritual.',
     temas: ['Pruebas', 'Sabiduría'],
     pdf: 'pdf/semana-11-anhelamos-la-prueba.pdf',
-    leer: 'index.html#devocional',
+    leer: 'semana-11.html',
     portada: 'img/portadas/semana-11.webp',
     color: 'verde'
   },
@@ -116,17 +129,28 @@ function seguro(txt = '') {
   return String(txt).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 }
 
-/* Próximo devocional: una semana después del último publicado.
-   Si esa fecha ya pasó (y aún no se agrega el nuevo), se usa
-   el próximo día de publicación desde hoy. */
+/* Días de publicación en texto: «martes, jueves y sábado» */
+function textoDiasPublicacion() {
+  const n = DIAS_PUBLICACION.map(d => RI_DIAS[d]);
+  return n.length > 1 ? `${n.slice(0, -1).join(', ')} y ${n[n.length - 1]}` : n[0];
+}
+
+/* Primer día de publicación desde la fecha dada (la incluye). */
+function diaPublicacionDesde(desde) {
+  const f = new Date(desde);
+  while (!DIAS_PUBLICACION.includes(f.getDay())) f.setDate(f.getDate() + 1);
+  return f;
+}
+
+/* Próximo devocional: el siguiente día de publicación después
+   del último publicado. Si esa fecha ya pasó (y aún no se agrega
+   el nuevo), se usa el próximo día de publicación desde hoy. */
 function proximoDevocional() {
   const ultimo = DEVOCIONALES.reduce((a, d) => (d.fecha > a.fecha ? d : a), DEVOCIONALES[0]);
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-  const f = riFecha(ultimo.fecha); f.setDate(f.getDate() + 7);
-  if (f < hoy) {
-    f.setTime(hoy.getTime());
-    while (f.getDay() !== DIA_PUBLICACION) f.setDate(f.getDate() + 1);
-  }
+  const tras = riFecha(ultimo.fecha); tras.setDate(tras.getDate() + 1);
+  let f = diaPublicacionDesde(tras);
+  if (f < hoy) f = diaPublicacionDesde(hoy);
   const dias = Math.round((f - hoy) / 864e5);
   const iso = riIso(f);
   const cuando = dias === 0 ? `Se publica hoy, ${fechaLarga(iso)}`
@@ -183,7 +207,7 @@ function tarjetaProximo(i = 0) {
       <div class="dev-info">
         <p class="dev-meta"><span class="dev-pronto"><span class="punto" aria-hidden="true"></span>${p.cita ? seguro(p.cita) : 'Próximamente'}</span><time datetime="${p.fecha}">${p.dias === 0 ? 'Hoy' : p.dias === 1 ? 'Mañana' : fechaCorta(p.fecha)}</time></p>
         <h3 class="dev-titulo">Devocional N.º ${seguro(p.numero)}</h3>
-        <p class="dev-resumen">${seguro(p.cuando)}. Publicamos un devocional nuevo cada ${RI_DIAS[DIA_PUBLICACION]}.</p>
+        <p class="dev-resumen">${seguro(p.cuando)}. Publicamos un devocional nuevo cada ${textoDiasPublicacion()}.</p>
         <div class="dev-acciones">
           <a href="https://www.instagram.com/ruidointimo/" class="btn btn-borde btn-sm" target="_blank" rel="noopener">Avísame en Instagram</a>
         </div>
